@@ -1,0 +1,36 @@
+## Why does the tenant belong in the key?
+
+Two organisations can legitimately use the same source key or article slug. Treating that key as globally unique can make one organisation’s import collide with another’s. Conversely, accepting a tenant identifier directly from an untrusted request does not establish permission to write to that tenant.
+
+Resolve the authorised tenant through the application’s access-control boundary. Keep database roles and any row-security policies in force. The import identity is a content-management decision, not a substitute for authorisation.
+
+## What can a database constraint enforce?
+
+An illustrative insertion under a unique `(tenant_id, source_key)` constraint is:
+
+```sql
+INSERT INTO posts (tenant_id, source_key, slug, title)
+VALUES ($1, $2, $3, $4)
+ON CONFLICT (tenant_id, source_key) DO NOTHING
+RETURNING id;
+```
+
+The placeholders represent bound parameters, including the tenant already authorised by the application. This example only addresses identity. A real importer also needs the required fields, validation and a transaction appropriate to its related records.
+
+If nothing is returned, load the existing row within the same tenant and compare the intended identity and content. Skipping an insertion is not proof that the existing article is equivalent. A separate uniqueness rule for tenant and slug can reject a different source trying to take an existing public address.
+
+## What should a retry preserve?
+
+Keep an existing article’s publication date and unrelated editorial changes unless an explicitly authorised update requires otherwise. Avoid using a blanket import of storefront settings merely to publish a few posts. The mutation should match the operation that was requested.
+
+For a finite batch, record the source keys, expected count and completion state. A transaction can keep the requested group coherent, but it cannot replace a clear collision policy or prove the right tenant was selected.
+
+## What does a useful verification compare?
+
+Test a first import, an identical retry, a changed payload with the same source key and a different source key with the same slug. Include two authorised test tenants that use the same local key, and confirm that ordinary tenant restrictions remain effective.
+
+After publication, check the public catalogue and original records. Database insertion, API visibility and a static site rebuild are separate steps; a successful write does not prove the public article has been rendered and deployed.
+
+## Where should you go next?
+
+Read [PostgreSQL: INSERT and ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html) for the normative behaviour, then compare the principle with a representative exported page. The related note, [Shipping one product to native Android and iOS](/notes/native-android-ios-shared-backend), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

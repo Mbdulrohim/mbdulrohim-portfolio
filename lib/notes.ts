@@ -1,3 +1,5 @@
+import { ROLLOUT_NOTES } from './rollout-notes';
+
 /**
  * Application notes registry.
  *
@@ -26,6 +28,9 @@ export type Note = {
   summary: string;
   /** ISO date. Real publication date — see docs/content-strategy.md. */
   published: string;
+  editorialDate?: string;
+  description?: string;
+  metaTitle?: string;
   /** Which product the note draws on. */
   subject: string;
   /** Key facts table rendered under the summary. */
@@ -305,6 +310,7 @@ export const notes: Note[] = [
       },
     ],
   },
+  ...ROLLOUT_NOTES,
 ];
 
 export const noteBySlug = (slug: string) => notes.find((n) => n.slug === slug);

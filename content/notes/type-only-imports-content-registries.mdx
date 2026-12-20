@@ -1,0 +1,37 @@
+## How does a content registry acquire a cycle?
+
+A registry can assemble several article data modules, while each module refers back to the registry’s exported metadata type. That is a type relationship. If a module also imports a runtime helper from the registry, it adds a value dependency in the opposite direction.
+
+Keep those relationships visible instead of treating all import lines as equivalent. A type-checking relationship and a JavaScript module-evaluation relationship answer different questions.
+
+## What does an explicit type-only boundary look like?
+
+An illustrative data module can declare:
+
+```ts
+import type { Article } from "./contracts";
+
+export const entries: Article[] = [
+  { slug: "example", title: "An illustrative entry" }
+];
+```
+
+Here the contract is needed to check the array’s shape, while `entries` is a runtime value. The compiled module does not need to load a runtime `Article` export. The contract itself must of course declare the fields that the object supplies.
+
+A separate contracts module can make the structure clearer. For an existing codebase, changing an import to type-only can document the intended boundary without moving every type immediately.
+
+## What does type-only syntax not solve?
+
+It does not remove a cycle created by genuine value imports. If two modules call each other’s initialisation helpers or read values before they are available, those dependencies remain. Likewise, a type assertion does not validate an untrusted CMS response at runtime.
+
+Validate external data where it enters the application. Use types to express the validated shape, and use the module graph to reason about which runtime values must exist during evaluation.
+
+## What should be checked in a publishing pipeline?
+
+Run the project’s actual type checker and bundler. If the same metadata is also consumed by a Node script, exercise that path rather than assuming the frontend toolchain represents it.
+
+Inspect a small emitted example to confirm that the type-only dependency is absent while the intended data export remains. Then check a rendered entry. This connects the compiler-level distinction to the practical requirement: the registry should assemble its content without depending on a runtime value that only existed as a type declaration.
+
+## Where should you go next?
+
+Read [TypeScript Handbook: modules and type-only imports](https://www.typescriptlang.org/docs/handbook/2/modules.html) for the normative behaviour, then compare the principle with a representative exported page. The related note, [Shipping one product to native Android and iOS](/notes/native-android-ios-shared-backend), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

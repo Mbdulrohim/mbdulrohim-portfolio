@@ -1,0 +1,37 @@
+## Which events are being recorded?
+
+A writer may prepare a sequence over several days and release it together later. The order within the sequence and the first public release are separate facts. Using the editorial sequence as publication history tells readers and machines that the page existed before it did.
+
+The useful model names the events rather than keeping an ambiguous `date` field. Record publication when the work becomes public, retain it through later revisions, and change the modification date when the advice substantively changes.
+
+## How can a retrospective series remain clear?
+
+An illustrative record might contain:
+
+```js
+const dates = {
+  published: "2026-12-20",
+  editorial: "2026-12-11",
+  modified: "2026-12-20"
+};
+```
+
+The visible article can say “Published 20 December 2026” and separately “Editorial date: 11 December 2026”. Article schema and the RSS publication date use the publication value. The editorial value remains a series label; it is not a second claim about first availability.
+
+If time precision is recorded, retain a clear timezone and avoid silently converting a date-only value into an invented historical time. Choose the precision the source can actually support.
+
+## Should every deployment update the modification date?
+
+A rebuild can change an asset hash or deployment identifier without revising the advice. Using the build clock as every article’s modification date makes all old pages appear newly revised after an unrelated release.
+
+Keep content dates in the article registry. Derive the sitemap’s article last-modification value from the same source used by the article, rather than from a global `new Date()` during the build. Non-article pages need their own meaningful revision policy.
+
+## What is worth checking before release?
+
+Compare the visible labels, Article schema, feed item and sitemap for a new article and an unchanged old article. Revise the new article in a fixture and confirm that publication remains fixed while modification changes.
+
+Search engines estimate byline dates from several signals, so consistent labels do not guarantee a particular search-result display. They do give readers an intelligible record and remove avoidable contradictions in the material you publish.
+
+## Where should you go next?
+
+Read [Google Search Central: publication and byline dates](https://developers.google.com/search/docs/appearance/publication-dates) for the normative behaviour, then compare the principle with a representative exported page. The related note, [What else has to ship when you launch a mobile app?](/notes/what-else-ships-with-a-mobile-app), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

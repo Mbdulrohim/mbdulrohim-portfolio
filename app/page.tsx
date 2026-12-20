@@ -463,6 +463,7 @@ export default function Home() {
             title="Application Notes"
             aside={`${notes.length} published`}
           >
+            <p className="label mb-5"><Link href="/notes" className="text-copper underline">All application notes</Link> · <a href="/notes/rss.xml" className="text-copper underline">RSS feed</a></p>
             <ul className="divide-y divide-rule/60 border-t border-rule/60">
               {notes.map((note) => (
                 <li key={note.slug}>

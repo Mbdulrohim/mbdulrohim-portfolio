@@ -205,6 +205,7 @@ export function articleSchema(note: {
   title: string;
   summary: string;
   published: string;
+  description?: string;
   tags: string[];
 }): Json {
   const url = `${siteConfig.url}/notes/${note.slug}`;
@@ -214,7 +215,7 @@ export function articleSchema(note: {
     "@type": "TechArticle",
     "@id": `${url}#article`,
     headline: note.title,
-    description: note.summary,
+    description: note.description ?? note.summary,
     url,
     datePublished: note.published,
     dateModified: note.published,

@@ -1,0 +1,33 @@
+## Why is a valid URL not enough?
+
+A build can place a page at `notes/example/index.html` or at `notes/example.html`. Hosting platforms can expose these with different slash conventions. A link, canonical tag and sitemap can each contain a syntactically valid address while disagreeing about the final address a visitor reaches.
+
+The problem becomes visible when one representation redirects to another and the final page declares the first representation canonical. Establish the host’s behaviour for your output, then make a deliberate policy for that site.
+
+## Where should the policy live?
+
+For a file-style notes export whose final public address has no trailing slash, a small illustrative pair is enough:
+
+```js
+const origin = "https://example.org";
+const notePath = slug => `/notes/${slug}`;
+const noteUrl = slug => new URL(notePath(slug), origin).href;
+```
+
+Use the same functions for the index, metadata, article URL, RSS item and sitemap entry. Validate slugs at the content boundary rather than allowing arbitrary URLs through the helper. A directory-style deployment may need a different path function; consistency does not mean imposing one convention on every project.
+
+## How should redirects be checked?
+
+Request the intended canonical address directly and record the status and final URL. Also request the alternate slash form and any older address that should redirect. Check the canonical in the final HTML, not only the value in a source file.
+
+Then compare the sitemap and feed against that same final address. A development server’s successful fallback can conceal a missing exported file, so inspect the actual build output and the production response together.
+
+## What does a canonical tag promise?
+
+It identifies the preferred representative of equivalent content. It does not guarantee indexing, ranking or that a search engine will select that address. Useful content, correct responses and consistent references still matter.
+
+The practical next step is a URL inventory for one representative page: expected address, HTTP result, canonical, schema URL, internal link, sitemap and feed. Fix disagreements at the shared path policy so the next article inherits the correction.
+
+## Where should you go next?
+
+Read [Google Search Central: canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) for the normative behaviour, then compare the principle with a representative exported page. The related note, [What else has to ship when you launch a mobile app?](/notes/what-else-ships-with-a-mobile-app), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

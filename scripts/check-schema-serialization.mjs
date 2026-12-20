@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
+import ts from 'typescript';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+const source = readFileSync(new URL('../components/json-ld.tsx', import.meta.url), 'utf8');
+const compiled = ts.transpileModule(source, { compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS } }).outputText;
+const exports = {};
+vm.runInNewContext(compiled, { exports, require: createRequire(import.meta.url) });
+const value = { '@context': 'https://schema.org', '@type': 'TechArticle', headline: 'A < B & C, with "quotes" and ₦', description: 'An illustrative round-trip fixture.' };
+const markup = renderToStaticMarkup(React.createElement(exports.JsonLd, { schema: value }));
+const data = markup.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+assert(data && !data.includes('<'), 'Raw HTML delimiter remains inside the JSON data');
+assert.deepEqual(JSON.parse(data), value);
+assert(data.includes('\\u003c'));
+const example = readFileSync(new URL('../content/notes/json-ld-html-serialization.mdx', import.meta.url), 'utf8').match(/```js\n([\s\S]*?)\n```/)?.[1];
+assert(example);
+const serialise = vm.runInNewContext(`${example}\njsonForHtml;`);
+assert.equal(serialise(value), data, 'Published serializer example must match the real component');
+console.log('Actual JSON-LD component and published code example preserve quotes, ampersands, Unicode and less-than characters through a safe HTML/JSON round trip.');

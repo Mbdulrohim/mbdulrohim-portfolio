@@ -1,0 +1,36 @@
+## What is lost when navigation becomes a button?
+
+A button can run a function that changes the displayed article, but it does not provide the same address semantics as a link. Opening a new tab, copying the destination, following the page directly and discovering the destination in HTML all depend on a useful URL.
+
+Use a button for an action such as applying a filter. Use an anchor for moving to an address. A working mouse click in one running application does not demonstrate that the address is independently usable.
+
+## Which clicks should an application intercept?
+
+For a same-origin route handled by the current application, an illustrative guard is:
+
+```js
+function follow(event, href, navigate) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  navigate(href);
+}
+```
+
+Attach it to an anchor whose `href` already names the destination. If the router is unavailable, do not intercept. Framework link components may already implement these behaviours; prefer the established component when it meets the requirement instead of layering a second handler over it.
+
+## Does a real href finish the job?
+
+The destination must exist in the deployed site. Static exports need the corresponding output, and an application fallback should not make every unknown slug look like a valid article. A copied link should load the intended heading and body in a new browser context.
+
+Related-article links and directory entries deserve the same treatment as the primary menu. A site can have a crawlable menu while hiding every individual article behind state-changing buttons.
+
+## What should the browser check include?
+
+Test an ordinary click, keyboard activation, a modified click that opens another tab, copying the destination and a direct fresh navigation. Then request the destination over HTTP and inspect the initial HTML for the intended article.
+
+Those observations cover different properties: interaction, addressability and renderable content. Keeping the anchor as the baseline lets the browser do much of the work, while the router provides the enhancement that the application actually needs.
+
+## Where should you go next?
+
+Read [MDN: the anchor element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a) for the normative behaviour, then compare the principle with a representative exported page. The related note, [What else has to ship when you launch a mobile app?](/notes/what-else-ships-with-a-mobile-app), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

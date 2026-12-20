@@ -68,12 +68,16 @@ export function NoteLayout({
             <div className="flex items-center gap-4 mb-6">
               <span className="label text-ink tnum">{note.no}</span>
               <span className="label text-ink-faint">{note.subject}</span>
-              <span className="label text-ink-faint ml-auto tnum">{date}</span>
+              <span className="label text-ink-faint ml-auto tnum">{note.editorialDate ? "Published " : ""}<time dateTime={note.published}>{date}</time></span>
             </div>
 
             <h1 className="font-sans text-3xl md:text-5xl font-bold tracking-[-0.03em] leading-[1.02] text-balance">
               {note.title}
             </h1>
+
+            {note.editorialDate && <p className="mt-5 label text-ink-faint">
+              Editorial date: <time dateTime={note.editorialDate}>{note.editorialDate}</time>. Published on the date above.
+            </p>}
 
             {/* The standalone answer. Written to survive being quoted alone. */}
             <p className="mt-8 text-lg md:text-xl leading-snug tracking-tight text-pretty">

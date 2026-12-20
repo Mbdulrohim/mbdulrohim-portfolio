@@ -1,0 +1,284 @@
+{
+  "batchId": "initial-ten-2026-12-20",
+  "site": "https://mbdulrohim.dev",
+  "status": "prepublication-checks-passed",
+  "sourceBase": "4adf9165a96568366defebc93af1ed9300f9b617",
+  "existingArticleCount": 8,
+  "articleSource": "lib/rollout-notes.ts and content/notes/*.mdx",
+  "editorialDateRange": [
+    "2026-12-11",
+    "2026-12-20"
+  ],
+  "catalogueAudit": "Read all eight existing MDX bodies, metadata, facts, FAQs, the content strategy, cross-site notes, full production pages and sitemap. Reviewed completed cross-site topic records; new notes concern concrete web engineering rather than repeating consumer-device guides, retail procedures or business software handovers.",
+  "editorialBasis": "Neutral engineering explanations tied to verifiable code patterns, with illustrative snippets and no invented personal experiences, customer results or benchmark metrics. User expressly authorises routine production editorial publishing for this rollout.",
+  "articles": [
+    {
+      "no": "AN-009",
+      "slug": "static-storefront-catalogue-snapshot",
+      "primaryQuery": "static React storefront catalogue hydration snapshot",
+      "searchIntent": "Render the storefront and initialise React from the same catalogue snapshot, then revalidate after hydration without trusting cached prices at checkout.",
+      "closestExistingArticles": [
+        "grounding-ai-in-a-product-catalogue"
+      ],
+      "distinctGap": "Existing note establishes catalogue authority for AI recommendations; this addresses deterministic server/client initial rendering, without retelling the AI grounding design.",
+      "editorialDate": "2026-12-11",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/static-storefront-catalogue-snapshot",
+      "sources": [
+        {
+          "title": "React: hydrateRoot",
+          "url": "https://react.dev/reference/react-dom/client/hydrateRoot"
+        }
+      ],
+      "implementationEvidence": "TechieSuite scripts/prerender.mjs and src/lib/suiteStorefront.ts, verified production bc870bb"
+    },
+    {
+      "no": "AN-010",
+      "slug": "canonical-urls-static-export",
+      "primaryQuery": "static export canonical URL trailing slash consistency",
+      "searchIntent": "Choose the final served URL once and reuse it in links, canonical metadata, structured data, feeds and the sitemap; verify the production redirects.",
+      "closestExistingArticles": [
+        "what-else-ships-with-a-mobile-app"
+      ],
+      "distinctGap": "Existing launch note calls for an indexable web presence; no current article explains how export shape, redirects and canonical references share a URL policy.",
+      "editorialDate": "2026-12-12",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/canonical-urls-static-export",
+      "sources": [
+        {
+          "title": "Google Search Central: canonical URLs",
+          "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+        }
+      ],
+      "implementationEvidence": "Suite-Site pageUrl/href helpers and TechieSuite canonical correction, production 79e9973 and bc870bb"
+    },
+    {
+      "no": "AN-011",
+      "slug": "json-ld-html-serialization",
+      "primaryQuery": "JSON LD script JSON stringify escape less than",
+      "searchIntent": "Treat JSON serialisation and HTML script embedding as separate boundaries, escape less-than characters and check that structured data round-trips correctly.",
+      "closestExistingArticles": [
+        "what-else-ships-with-a-mobile-app"
+      ],
+      "distinctGap": "No existing note covers structured-data serialization. This is a concrete safe HTML embedding technique, not the earlier launch checklist.",
+      "editorialDate": "2026-12-13",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/json-ld-html-serialization",
+      "sources": [
+        {
+          "title": "Next.js: JSON-LD guidance",
+          "url": "https://nextjs.org/docs/app/guides/json-ld"
+        }
+      ],
+      "implementationEvidence": "Portfolio components/json-ld.tsx and Suite scripts/prerender.mjs serialization helper"
+    },
+    {
+      "no": "AN-012",
+      "slug": "publication-editorial-revision-dates",
+      "primaryQuery": "datePublished dateModified editorial date difference",
+      "searchIntent": "Keep publication separate from editorial grouping and substantive revision dates, then use those meanings consistently across the visible page and feeds.",
+      "closestExistingArticles": [
+        "what-else-ships-with-a-mobile-app"
+      ],
+      "distinctGap": "Content-strategy guidance forbids backdating but is not an indexed note; this new application note defines and implements the separate date fields without repeating an existing article.",
+      "editorialDate": "2026-12-14",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/publication-editorial-revision-dates",
+      "sources": [
+        {
+          "title": "Google Search Central: publication and byline dates",
+          "url": "https://developers.google.com/search/docs/appearance/publication-dates"
+        }
+      ],
+      "implementationEvidence": "Portfolio notes registry and static sitemap implementation; initial-rollout date labels across Suite and TechieSuite"
+    },
+    {
+      "no": "AN-013",
+      "slug": "rss-feed-from-content-registry",
+      "primaryQuery": "generate RSS 2 feed article registry XML escaping",
+      "searchIntent": "Generate RSS items from the same published registry as the article index, with stable canonical GUIDs, correctly escaped XML and original publication dates.",
+      "closestExistingArticles": [
+        "whatsapp-receipts"
+      ],
+      "distinctGap": "Existing note concerns delivery of transaction documents through WhatsApp, not article syndication; no existing RSS implementation note.",
+      "editorialDate": "2026-12-15",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/rss-feed-from-content-registry",
+      "sources": [
+        {
+          "title": "RSS Advisory Board: RSS 2.0 specification",
+          "url": "https://www.rssboard.org/rss-specification"
+        }
+      ],
+      "implementationEvidence": "Suite scripts/seo.mjs and Portfolio app/notes/rss.xml/route.ts"
+    },
+    {
+      "no": "AN-014",
+      "slug": "static-note-registry-mdx-bodies",
+      "primaryQuery": "Next static export MDX generateStaticParams registry",
+      "searchIntent": "Use one published-note registry for route parameters, metadata and discovery, and verify that every entry resolves to a statically imported MDX body.",
+      "closestExistingArticles": [
+        "what-else-ships-with-a-mobile-app"
+      ],
+      "distinctGap": "Existing launch note discusses distribution requirements but does not cover static MDX route generation or registry/body completeness.",
+      "editorialDate": "2026-12-16",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/static-note-registry-mdx-bodies",
+      "sources": [
+        {
+          "title": "Next.js: generateStaticParams",
+          "url": "https://nextjs.org/docs/app/api-reference/functions/generate-static-params"
+        }
+      ],
+      "implementationEvidence": "Portfolio lib/notes.ts, app/notes/[slug]/page.tsx, lib/routes.ts"
+    },
+    {
+      "no": "AN-015",
+      "slug": "anchors-with-client-navigation",
+      "primaryQuery": "SPA anchor links preserve ctrl click middle click",
+      "searchIntent": "Use real anchors with useful hrefs, and intercept only the unmodified primary click when the client router can complete the navigation.",
+      "closestExistingArticles": [
+        "what-else-ships-with-a-mobile-app"
+      ],
+      "distinctGap": "Existing deep-link discussion concerns preserving mobile install intent; this fills HTML anchor semantics and browser navigation behaviour, not mobile deep links.",
+      "editorialDate": "2026-12-17",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/anchors-with-client-navigation",
+      "sources": [
+        {
+          "title": "MDN: the anchor element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a"
+        }
+      ],
+      "implementationEvidence": "TechieSuite JournalView and Header/Navbar anchor integration, production bc870bb"
+    },
+    {
+      "no": "AN-016",
+      "slug": "tenant-scoped-cms-import-identity",
+      "primaryQuery": "tenant scoped CMS import idempotency source key",
+      "searchIntent": "Combine an authorised tenant context with stable source identity, database uniqueness and explicit collision checks before treating an import retry as safe.",
+      "closestExistingArticles": [
+        "native-android-ios-shared-backend"
+      ],
+      "distinctGap": "Existing architecture note centralises business rules on the backend; this fills the concrete tenant/source-key uniqueness and retry decision. Copper Ledger\u2019s business reconciliation guide does not provide a database import design.",
+      "editorialDate": "2026-12-18",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/tenant-scoped-cms-import-identity",
+      "sources": [
+        {
+          "title": "PostgreSQL: INSERT and ON CONFLICT",
+          "url": "https://www.postgresql.org/docs/current/sql-insert.html"
+        }
+      ],
+      "implementationEvidence": "Suite content publication used tenant/domain guards and post-only transactions; no private server identifiers disclosed"
+    },
+    {
+      "no": "AN-017",
+      "slug": "json-import-attributes-build-chain",
+      "primaryQuery": "JSON import attributes deployment parser compatibility",
+      "searchIntent": "Check every parser and runtime in the build chain when JSON import syntax behaves differently locally and during deployment.",
+      "closestExistingArticles": [
+        "native-android-ios-shared-backend"
+      ],
+      "distinctGap": "Existing native-client architecture note does not cover JavaScript parser boundaries or deployment compatibility. This documents a concrete static-data import decision.",
+      "editorialDate": "2026-12-19",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/json-import-attributes-build-chain",
+      "sources": [
+        {
+          "title": "MDN: import attributes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with"
+        }
+      ],
+      "implementationEvidence": "Con Dios corrected production 868cbb8 used a plain JS content-data export after Pages Functions parsing rejected the earlier JSON import form"
+    },
+    {
+      "no": "AN-018",
+      "slug": "type-only-imports-content-registries",
+      "primaryQuery": "TypeScript import type content registry runtime cycle",
+      "searchIntent": "Use import type for metadata contracts that are needed only by the type checker, and inspect runtime dependencies separately from type relationships.",
+      "closestExistingArticles": [
+        "native-android-ios-shared-backend"
+      ],
+      "distinctGap": "No existing article covers TypeScript\u2019s type/runtime module distinction. This uses content-registry code rather than retelling the shared-backend architecture.",
+      "editorialDate": "2026-12-20",
+      "actualPublicationDate": "2026-12-20",
+      "url": "https://mbdulrohim.dev/notes/type-only-imports-content-registries",
+      "sources": [
+        {
+          "title": "TypeScript Handbook: modules and type-only imports",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/modules.html"
+        }
+      ],
+      "implementationEvidence": "Suite src/content/blog/guide.ts and Portfolio rollout metadata module use import type contracts"
+    }
+  ],
+  "checks": [
+    "Next.js native static export passed: 28 generated static build entries, all 18 note bodies exported",
+    "TypeScript passed; ESLint passed for all changed TypeScript and JavaScript files",
+    "Ten full bodies checked in visible HTML outside all scripts/hydration payloads, with unique H1/title/description, canonical, actual Published labels and separate editorial dates",
+    "TechArticle and visible FAQ schema, all native homepage/index links, sitemap, 18-item RSS and all six internal article hrefs passed local checks",
+    "Actual shared JSON-LD component and the code printed in the new note passed a round-trip test with less-than, quotes, ampersands and Unicode",
+    "Eight existing full visible article bodies and complete TechArticle metadata unchanged; article sitemap dates now use each note\u2019s source date instead of the build clock",
+    "Ten-word prose comparison versus all eight existing MDX bodies and every new pair: zero overlap. Search intent reviewed independently."
+  ],
+  "uniquenessReport": [
+    {
+      "slug": "static-storefront-catalogue-snapshot",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "canonical-urls-static-export",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "json-ld-html-serialization",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "publication-editorial-revision-dates",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "rss-feed-from-content-registry",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "static-note-registry-mdx-bodies",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "anchors-with-client-navigation",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "tenant-scoped-cms-import-identity",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "json-import-attributes-build-chain",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    },
+    {
+      "slug": "type-only-imports-content-registries",
+      "maxTenWordBodyOverlap": 0.0,
+      "closestByPhraseOverlap": "whatsapp-receipts"
+    }
+  ],
+  "localVerification": {
+    "mode": "local Next static export",
+    "newArticles": 10,
+    "totalRSSArticles": 18,
+    "internalLinksChecked": 6,
+    "checks": "Visible full prose outside scripts, H1, metadata/canonicals, true publication and separate editorial dates, TechArticle/visible FAQ schema, native homepage/index, sitemap, RSS and all internal links"
+  }
+}

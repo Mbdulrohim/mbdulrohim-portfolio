@@ -14,7 +14,29 @@ import QualifyingASolarCustomer from "@/content/notes/qualifying-a-solar-custome
 import WhatElseShipsWithAMobileApp from "@/content/notes/what-else-ships-with-a-mobile-app.mdx";
 import AiNativeHardwareDesign from "@/content/notes/ai-native-hardware-design.mdx";
 
+import RolloutNote0 from "@/content/notes/static-storefront-catalogue-snapshot.mdx";
+import RolloutNote1 from "@/content/notes/canonical-urls-static-export.mdx";
+import RolloutNote2 from "@/content/notes/json-ld-html-serialization.mdx";
+import RolloutNote3 from "@/content/notes/publication-editorial-revision-dates.mdx";
+import RolloutNote4 from "@/content/notes/rss-feed-from-content-registry.mdx";
+import RolloutNote5 from "@/content/notes/static-note-registry-mdx-bodies.mdx";
+import RolloutNote6 from "@/content/notes/anchors-with-client-navigation.mdx";
+import RolloutNote7 from "@/content/notes/tenant-scoped-cms-import-identity.mdx";
+import RolloutNote8 from "@/content/notes/json-import-attributes-build-chain.mdx";
+import RolloutNote9 from "@/content/notes/type-only-imports-content-registries.mdx";
+
 const bodies: Record<string, ComponentType> = {
+  "static-storefront-catalogue-snapshot": RolloutNote0,
+  "canonical-urls-static-export": RolloutNote1,
+  "json-ld-html-serialization": RolloutNote2,
+  "publication-editorial-revision-dates": RolloutNote3,
+  "rss-feed-from-content-registry": RolloutNote4,
+  "static-note-registry-mdx-bodies": RolloutNote5,
+  "anchors-with-client-navigation": RolloutNote6,
+  "tenant-scoped-cms-import-identity": RolloutNote7,
+  "json-import-attributes-build-chain": RolloutNote8,
+  "type-only-imports-content-registries": RolloutNote9,
+
   "negotiation-floor-pricing": NegotiationFloorPricing,
   "grounding-ai-in-a-product-catalogue": GroundingAiInAProductCatalogue,
   "imei-serial-unit-level-inventory": ImeiSerialUnitLevelInventory,
@@ -39,21 +61,21 @@ export async function generateMetadata({
   if (!note) return {};
 
   return {
-    title: note.title,
-    description: note.summary,
-    alternates: { canonical: `/notes/${note.slug}` },
+    title: note.metaTitle ?? note.title,
+    description: note.description ?? note.summary,
+    alternates: { canonical: `/notes/${note.slug}`, types: { "application/rss+xml": "/notes/rss.xml" } },
     keywords: note.tags,
     openGraph: {
       type: "article",
-      title: note.title,
-      description: note.summary,
+      title: note.metaTitle ?? note.title,
+      description: note.description ?? note.summary,
       url: `/notes/${note.slug}`,
       publishedTime: note.published,
     },
     twitter: {
       card: "summary_large_image",
-      title: note.title,
-      description: note.summary,
+      title: note.metaTitle ?? note.title,
+      description: note.description ?? note.summary,
     },
   };
 }

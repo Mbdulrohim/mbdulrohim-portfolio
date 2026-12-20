@@ -16,9 +16,9 @@ export function JsonLd({ schema }: { schema: (Json | null)[] | Json | null }) {
   return (
     <script
       type="application/ld+json"
-      // Content is built from local config, never from user input.
+      // Escape the HTML script boundary even when the object comes from local content.
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(list.length === 1 ? list[0] : list),
+        __html: JSON.stringify(list.length === 1 ? list[0] : list).replace(/</g, "\\u003c"),
       }}
     />
   );

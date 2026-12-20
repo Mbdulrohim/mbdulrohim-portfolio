@@ -43,6 +43,7 @@ export const metadata: Metadata = {
   publisher: siteConfig.name,
   alternates: {
     canonical: "/",
+    types: { "application/rss+xml": "/notes/rss.xml" },
   },
   openGraph: {
     type: "profile",

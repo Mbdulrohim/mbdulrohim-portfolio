@@ -1,0 +1,36 @@
+## What belongs in the feed source?
+
+Start with public, published entries. A draft in a content folder is not automatically a public article, and an internal review date is not a feed publication date. Filtering should happen before XML is generated, using the same publication state the public index respects.
+
+A small RSS channel needs a title, link and description. For article items, a title, canonical link, stable GUID, description and original publication date form a useful minimal representation. Read the RSS specification when extending it rather than guessing element names.
+
+## How should strings enter XML?
+
+For a deliberately small text-only serializer, escaping must include ampersands before introducing entity references:
+
+```js
+const xmlText = value => String(value)
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;");
+```
+
+Apply the correct escaping to every interpolated text value. Attribute values need their own handling. For richer feeds or arbitrary XML, use a maintained serializer rather than extending a growing collection of substitutions.
+
+A title such as “Stock & sales” is a useful fixture: leaving the ampersand raw can make the file invalid, while escaping an already escaped value twice changes what readers display.
+
+## What makes an item remain the same item?
+
+A GUID identifies an entry across fetches. If the canonical article address is the chosen permanent identity, use it consistently and mark the GUID appropriately. Changing a GUID on each build can make existing articles appear as new feed entries.
+
+Keep the original publication date when fixing spelling or rebuilding the site. Updating every item to the current clock turns a release into an apparent republication of the whole archive.
+
+## How can a feed be checked without trusting a browser preview?
+
+Parse the generated file as XML, compare its item URLs with the public registry and verify a few difficult titles after decoding. Check that the server returns the feed itself with an appropriate content type rather than an HTML application fallback.
+
+Add an alternate-feed link in the page head and a visible subscription link in the notes index. Finally, fetch the production URL: a valid local file is useful evidence, but the deployed path and response still need checking.
+
+## Where should you go next?
+
+Read [RSS Advisory Board: RSS 2.0 specification](https://www.rssboard.org/rss-specification) for the normative behaviour, then compare the principle with a representative exported page. The related note, [Why WhatsApp is the right receipt channel in Nigeria](/notes/whatsapp-receipts), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

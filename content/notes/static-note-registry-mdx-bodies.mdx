@@ -1,0 +1,38 @@
+## What does the registry actually own?
+
+The registry should carry stable identity, title, summary, publication metadata and any structured facts the template uses. The prose stays in the MDX body. This avoids maintaining a title in one file, a canonical in another and a separately typed sitemap entry that can drift away from both.
+
+For a static export, the list of public route parameters must be available during the build. The framework cannot rely on a request-time lookup for an article that was never exported.
+
+## How are the bodies connected?
+
+An illustrative body map makes the dependency visible to the bundler:
+
+```tsx
+import ExampleNote from "./example-note.mdx";
+
+const bodies = { "example-note": ExampleNote };
+const notes = [{ slug: "example-note", title: "An example" }];
+
+export function generateStaticParams() {
+  return notes.map(note => ({ slug: note.slug }));
+}
+```
+
+A larger system can generate this map from an explicit publication manifest. Keep the generated map reviewable and fail if a published slug lacks a body. Importing arbitrary paths from a URL parameter is a different mechanism and should not be assumed to satisfy static-export requirements.
+
+## Which checks catch the quiet omissions?
+
+Check that registry slugs are unique, every published slug has a body and every intended public body has a registry entry. Then inspect the export directory for each expected route. Metadata existing in source does not establish that the corresponding HTML file was emitted.
+
+Derive the notes index, sitemap and feed from the same published set. If review drafts also exist in the repository, make the publication filter explicit so a filesystem scan does not accidentally expose them.
+
+## What remains the template’s responsibility?
+
+The template renders the summary, facts, body and any visible FAQ, and constructs schema from those same values. Article metadata should describe the specific note, while shared branding belongs in the site layout.
+
+Before adding many notes, add one fixture entry and deliberately remove its body mapping in a local check. The useful failure is an actionable missing-slug report during the build, before a source push can create a public dead end. Restore the mapping and verify the resulting canonical page and discovery entries.
+
+## Where should you go next?
+
+Read [Next.js: generateStaticParams](https://nextjs.org/docs/app/api-reference/functions/generate-static-params) for the normative behaviour, then compare the principle with a representative exported page. The related note, [What else has to ship when you launch a mobile app?](/notes/what-else-ships-with-a-mobile-app), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

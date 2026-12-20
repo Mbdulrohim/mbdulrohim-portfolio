@@ -1,0 +1,33 @@
+## Which tool actually reads the source?
+
+A local development server, a static renderer, an edge-function compiler and the final runtime can each touch a module differently. A successful local import therefore establishes something about that path through the toolchain, not every path used by production.
+
+Write down which command first reports the error and which file it is reading. Distinguish a parse error from a missing file, a MIME problem or a runtime requirement. They lead to different remedies.
+
+## What do import attributes express?
+
+An illustrative JSON module import is:
+
+```js
+import data from "./data.json" with { type: "json" };
+```
+
+Import attributes carry additional information about the import. Host requirements and support matter. Deleting an attribute merely because one parser dislikes it is not a universal fix: another part of the chain may require that attribute for a JSON module.
+
+Use the documentation for the actual runtime and build tools involved, together with the project’s supported versions. An example copied from a newer environment can be valid JavaScript for that environment and still be unsuitable for an older parser in the deployment path.
+
+## When is a generated JavaScript data module useful?
+
+For controlled static data, a generated module such as `export const entries = [...]` can move the JSON-loading boundary out of a parser that cannot handle the required import form. Review the generated data, keep its source of truth clear and avoid editing two competing copies by hand.
+
+This is a compatibility option, not permission to execute arbitrary downloaded data as code. A runtime fetch or filesystem read may be the appropriate boundary elsewhere, with different bundling and deployment consequences.
+
+## What should the release check exercise?
+
+Run the same static build and function compilation that production uses. A frontend bundle succeeding does not prove that the edge-function bundle can parse its own dependency graph.
+
+After choosing the boundary, verify the rendered data and the deployed response as well as compilation. A module that now parses but supplies an empty array has solved a syntax problem while creating a content problem. Keep a representative expected entry in the output check so both properties are visible.
+
+## Where should you go next?
+
+Read [MDN: import attributes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import/with) for the normative behaviour, then compare the principle with a representative exported page. The related note, [Shipping one product to native Android and iOS](/notes/native-android-ios-shared-backend), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

@@ -1,0 +1,32 @@
+## Why can two correct requests still produce a mismatch?
+
+A static page can render a catalogue at one moment while the browser fetches a newer catalogue before its first render. Both requests may succeed, yet a changed description, price or product count produces different initial markup. React’s hydration contract concerns the rendered output, not whether each request independently returned valid data.
+
+The useful unit is therefore a build snapshot. Fetch it before iterating over routes, retain it for that build and use the same mapping for the server and the browser. A build that fetches separately for each page can also publish inconsistent pages if stock changes halfway through.
+
+## What does the browser initialise from?
+
+A small illustrative entry point looks like this:
+
+```tsx
+const initialSnapshot = window.__CATALOGUE__;
+hydrateRoot(root, <App initialSnapshot={initialSnapshot} />);
+```
+
+The server must have rendered the corresponding `App` with the same snapshot. The transport can be safely serialised inline data or a versioned shared asset. It needs an explicit loading order: a client entry cannot consume a snapshot script that has not arrived. Treat serialization into HTML as its own boundary and escape it appropriately.
+
+Sharing an asset also avoids repeating the entire catalogue in every HTML document. The asset identity must remain tied to the HTML that references it; replacing a stable filename with unrelated data can make cached HTML hydrate against the wrong version.
+
+## How does freshness return after hydration?
+
+After the initial tree is attached, fetch updated data and perform an ordinary state update. Handle unavailable products and changed prices as real changes rather than suppressing hydration warnings. The static snapshot is a useful initial view, not an authorisation to sell at that price forever.
+
+An order endpoint must validate the actual product, availability and price under the business’s current rules. This separation is particularly useful for catalogue-backed commerce: the build produces a coherent public view, while the transactional server remains responsible for a purchase.
+
+## What should a verification exercise change?
+
+Use a small fixture catalogue and check the initial HTML, initial client state and a later update. Change one product between the build and the later refresh. The first two should agree; the later update should deliberately show the new state. A successful request alone does not test that sequence.
+
+## Where should you go next?
+
+Read [React: hydrateRoot](https://react.dev/reference/react-dom/client/hydrateRoot) for the normative behaviour, then compare the principle with a representative exported page. The related note, [How do you ground an AI assistant in a real product catalogue?](/notes/grounding-ai-in-a-product-catalogue), covers a different part of the system. For a project review, [contact Abdulrohim](mailto:hi@mbdulrohim.dev).

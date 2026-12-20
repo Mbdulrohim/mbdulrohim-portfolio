@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Application Notes",
   description:
     "Notes on building commerce, retail and AI systems for real markets: negotiated pricing, grounded AI assistants, and device inventory.",
-  alternates: { canonical: "/notes" },
+  alternates: { canonical: "/notes", types: { "application/rss+xml": "/notes/rss.xml" } },
 };
 
 export default function NotesIndex() {
@@ -50,6 +50,7 @@ export default function NotesIndex() {
           </p>
         </div>
 
+        <p className="pt-6 label"><a href="/notes/rss.xml" className="text-copper underline">Subscribe with RSS</a></p>
         <ul className="divide-y divide-rule">
           {notes.map((note) => (
             <li key={note.slug}>
