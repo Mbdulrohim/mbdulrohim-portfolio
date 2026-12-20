@@ -1,6 +1,6 @@
 """Validate the ten new exported notes; --live validates the canonical public site."""
 from pathlib import Path
-import json,re,sys,urllib.request,xml.etree.ElementTree as ET
+import json,re,sys,urllib.request,urllib.error,xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit
@@ -36,7 +36,9 @@ cache={}
 def read(path):
  if path in cache:return cache[path]
  if live:
-  with urllib.request.urlopen(urllib.request.Request(origin+path,headers={'User-Agent':'PublicationVerification/1.0','Cache-Control':'no-cache'}),timeout=40)as response:
+  try: response=urllib.request.urlopen(urllib.request.Request(origin+path,headers={'User-Agent':'PublicationVerification/1.0','Cache-Control':'no-cache'}),timeout=40)
+  except urllib.error.HTTPError as error: raise AssertionError(f'{path}: HTTP {error.code}') from error
+  with response:
    assert response.status==200 and response.url.rstrip('/')==(origin+path).rstrip('/'),(path,response.url)
    result=response.read().decode()
  else:
@@ -76,7 +78,8 @@ for post in posts:
   assert question['name']==expected['question'] and question['acceptedAnswer']['text']==expected['answer']
   assert expected['question']in text and expected['answer']in text
  assert parsedate_to_datetime(items[origin+path].findtext('pubDate')).date().isoformat()==post['published']
- links.update(h for h in p.links if h.startswith('/')and not h.startswith('//'))
+ # Cloudflare rewrites mailto anchors through its browser email-protection service; those are not document routes.
+ links.update(h for h in p.links if h.startswith('/')and not h.startswith('//')and not h.startswith('/cdn-cgi/'))
 for path in links:
  clean=urlsplit(path).path
  if clean=='/notes/rss.xml':continue

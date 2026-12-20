@@ -1,7 +1,7 @@
 {
   "batchId": "initial-ten-2026-12-20",
   "site": "https://mbdulrohim.dev",
-  "status": "prepublication-checks-passed",
+  "status": "live-verified",
   "sourceBase": "4adf9165a96568366defebc93af1ed9300f9b617",
   "existingArticleCount": 8,
   "articleSource": "lib/rollout-notes.ts and content/notes/*.mdx",
@@ -220,7 +220,9 @@
     "TechArticle and visible FAQ schema, all native homepage/index links, sitemap, 18-item RSS and all six internal article hrefs passed local checks",
     "Actual shared JSON-LD component and the code printed in the new note passed a round-trip test with less-than, quotes, ampersands and Unicode",
     "Eight existing full visible article bodies and complete TechArticle metadata unchanged; article sitemap dates now use each note\u2019s source date instead of the build clock",
-    "Ten-word prose comparison versus all eight existing MDX bodies and every new pair: zero overlap. Search intent reviewed independently."
+    "Ten-word core-prose comparison (excluding the shared reference/CTA footer) versus all eight existing MDX bodies and every new pair: zero overlap. Search intent reviewed independently.",
+    "Successful production Pages deployment confirmed, then all ten public complete visible article bodies, metadata, actual/editorial dates, canonical, TechArticle and visible FAQ schema, 18-item RSS, sitemap, native index/home links and all six internal document hrefs verified. Cloudflare email-protection service paths are not article document URLs.",
+    "All eight original public notes re-fetched: complete visible contents and full TechArticle metadata preserved."
   ],
   "uniquenessReport": [
     {
@@ -276,6 +278,16 @@
   ],
   "localVerification": {
     "mode": "local Next static export",
+    "newArticles": 10,
+    "totalRSSArticles": 18,
+    "internalLinksChecked": 6,
+    "checks": "Visible full prose outside scripts, H1, metadata/canonicals, true publication and separate editorial dates, TechArticle/visible FAQ schema, native homepage/index, sitemap, RSS and all internal links"
+  },
+  "firstVerifiedSourceCommit": "97abdfee0fdc4a2084910d04b4afcfa93cca9477",
+  "firstVerifiedDeploymentId": "412be3e9-c3bc-484d-85ca-848893b35233",
+  "firstVerifiedDeployment": "https://412be3e9.mbdulrohim-portfolio.pages.dev",
+  "liveVerification": {
+    "mode": "public production",
     "newArticles": 10,
     "totalRSSArticles": 18,
     "internalLinksChecked": 6,
