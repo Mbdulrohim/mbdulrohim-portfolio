@@ -1,3 +1,4 @@
+import DailyNote from "@/content/notes/verify-production-git-remote-before-release.mdx";
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { notes, noteBySlug } from "@/lib/notes";
@@ -26,6 +27,7 @@ import RolloutNote8 from "@/content/notes/json-import-attributes-build-chain.mdx
 import RolloutNote9 from "@/content/notes/type-only-imports-content-registries.mdx";
 
 const bodies: Record<string, ComponentType> = {
+  "verify-production-git-remote-before-release": DailyNote,
   "static-storefront-catalogue-snapshot": RolloutNote0,
   "canonical-urls-static-export": RolloutNote1,
   "json-ld-html-serialization": RolloutNote2,
@@ -67,6 +69,7 @@ export async function generateMetadata({
     keywords: note.tags,
     openGraph: {
       type: "article",
+      images: slug === "verify-production-git-remote-before-release" ? [{ url: "/images/journal/daily/verify-production-git-remote-before-release.svg", width: 1200, height: 630, alt: "Production source evidence diagram" }] : undefined,
       title: note.metaTitle ?? note.title,
       description: note.description ?? note.summary,
       url: `/notes/${note.slug}`,

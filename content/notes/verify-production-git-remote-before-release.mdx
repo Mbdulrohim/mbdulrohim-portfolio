@@ -1,0 +1,23 @@
+![Conceptual map from public domain to production repository and deployed commit](/images/journal/daily/verify-production-git-remote-before-release.svg)
+
+## What evidence identifies the release source?
+
+Record the public domain, hosting project, configured repository, production branch and successful deployed commit together. Check that the commit exists in the intended repository. A green build in a different project does not establish which source serves the public domain.
+
+## Why can remote names mislead?
+
+Git permits several remotes with names chosen locally. In an illustrative checkout, origin might point to a public mirror while production tracks a private upstream. Inspect the actual URLs and branch tracking instead of inferring purpose from origin, upstream or private as a name.
+
+## How should the release be prepared?
+
+Use an isolated checkout from the verified production commit. Preserve unrelated working changes and inspect the real branch protection before publishing. If the configured repository or branch changed since the last release, resolve that mapping before reusing an older deployment command.
+
+## What proves the release reached the site?
+
+After the normal workflow succeeds, match its source commit and verify a distinctive intended public result. Keep that evidence with the release record. A push proves that Git accepted objects; a hosting build and the observed public behaviour establish different parts of the release.
+
+## What should I do next?
+
+Write down the domain-to-project-to-repository-to-commit chain before the next release.
+
+[Git documentation](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes) · [All Application Notes](/notes)
