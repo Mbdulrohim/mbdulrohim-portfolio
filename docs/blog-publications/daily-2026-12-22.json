@@ -1,0 +1,45 @@
+{
+  "site": "Portfolio",
+  "slug": "verify-production-git-remote-before-release",
+  "title": "How do you identify the Git remote that actually feeds production?",
+  "primaryQuery": "verify production Git remote repository before deployment",
+  "description": "Match the hosting project’s source repository, branch and deployed commit before releasing from a checkout with multiple remotes or a public mirror.",
+  "intro": "Identify the hosting project’s configured source repository and branch, then match its successful deployed commit. A local remote named origin is a convention, not proof of production ownership. A public mirror can be valid source code while still being the wrong release destination.",
+  "sections": [
+    {
+      "heading": "What evidence identifies the release source?",
+      "text": "Record the public domain, hosting project, configured repository, production branch and successful deployed commit together. Check that the commit exists in the intended repository. A green build in a different project does not establish which source serves the public domain."
+    },
+    {
+      "heading": "Why can remote names mislead?",
+      "text": "Git permits several remotes with names chosen locally. In an illustrative checkout, origin might point to a public mirror while production tracks a private upstream. Inspect the actual URLs and branch tracking instead of inferring purpose from origin, upstream or private as a name."
+    },
+    {
+      "heading": "How should the release be prepared?",
+      "text": "Use an isolated checkout from the verified production commit. Preserve unrelated working changes and inspect the real branch protection before publishing. If the configured repository or branch changed since the last release, resolve that mapping before reusing an older deployment command."
+    },
+    {
+      "heading": "What proves the release reached the site?",
+      "text": "After the normal workflow succeeds, match its source commit and verify a distinctive intended public result. Keep that evidence with the release record. A push proves that Git accepted objects; a hosting build and the observed public behaviour establish different parts of the release."
+    }
+  ],
+  "action": "Write down the domain-to-project-to-repository-to-commit chain before the next release.",
+  "closestCurrentContent": "Copper Ledger software handover; Portfolio static snapshot note",
+  "noveltyReason": "This note resolves the concrete multi-remote production-source mapping problem, not generic account handover or data snapshot consistency.",
+  "intent": "verify production Git remote repository before deployment",
+  "sources": [
+    {
+      "title": "Git: working with remotes",
+      "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes"
+    }
+  ],
+  "date": "2026-12-22",
+  "publicationPrecision": "day",
+  "status": "validated-draft-required-protected-review",
+  "authoring": "Original practical guidance; examples illustrative; no invented product capabilities or results.",
+  "sourceBase": "858be920190f8c976ac5d2da4d05f57aa011f642",
+  "image": "Existing native social image and accessible worked example",
+  "initialBatchPreserved": true,
+  "productionPublished": false,
+  "finalProductionRecord": "output/website-blog-rollout/daily-2026-12-22/portfolio-public-verification.json"
+}

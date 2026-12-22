@@ -1,3 +1,4 @@
+import { DAILY_NOTES } from './daily-notes';
 import { ROLLOUT_NOTES } from './rollout-notes';
 
 /**
@@ -310,6 +311,7 @@ export const notes: Note[] = [
       },
     ],
   },
+  ...DAILY_NOTES,
   ...ROLLOUT_NOTES,
 ];
 
